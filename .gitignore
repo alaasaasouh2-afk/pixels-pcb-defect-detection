@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+data/
+reproduction/
+pilot_runs/
+pilot_outputs/
+*.cache
+*.zip
+.DS_Store
+yolov8n.pt
