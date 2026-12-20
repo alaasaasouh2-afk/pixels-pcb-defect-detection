@@ -1,0 +1,11 @@
+{
+  "model": "image_scratch",
+  "seed": 42,
+  "epochs_max": 100,
+  "img_size": 640,
+  "batch": 16,
+  "best_map50": {
+    "score": 0.78202,
+    "epoch": 44
+  }
+}

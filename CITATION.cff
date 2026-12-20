@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this coursework, please cite the software and the underlying DeepPCB dataset."
+title: "Pixels: Template-Guided Detection of Printed Circuit Board Defects"
+type: software
+authors:
+  - family-names: Saasouh
+    given-names: Alaa
+  - family-names: Saifi
+    given-names: Arslan
+version: 0.1.0
+license: AGPL-3.0-only
+abstract: "A reproducible comparison of image-only and template-guided YOLOv8n on DeepPCB, with a scratch baseline and controlled template misalignment."

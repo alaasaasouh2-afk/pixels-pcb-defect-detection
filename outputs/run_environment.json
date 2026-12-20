@@ -1,0 +1,17 @@
+{
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "ultralytics": "8.3.161",
+  "device": "0",
+  "models": [
+    "image_scratch",
+    "image_transfer",
+    "template_transfer"
+  ],
+  "seeds": [
+    42
+  ],
+  "epochs_max": 100,
+  "imgsz": 640,
+  "batch": 16
+}

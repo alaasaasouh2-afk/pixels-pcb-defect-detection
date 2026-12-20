@@ -1,0 +1,43 @@
+model,seed,shift,class,ap50
+image_scratch,42,0,open,0.9495067882100804
+image_scratch,42,0,short,0.7356352719209087
+image_scratch,42,0,mousebite,0.927334897788745
+image_scratch,42,0,spur,0.9132876406852752
+image_scratch,42,0,spurious copper,0.924186547594747
+image_scratch,42,0,pin hole,0.8316095587440229
+image_transfer,42,0,open,0.9674040677330688
+image_transfer,42,0,short,0.8143099856928526
+image_transfer,42,0,mousebite,0.9631613039086288
+image_transfer,42,0,spur,0.9594574274836246
+image_transfer,42,0,spurious copper,0.9798538346711682
+image_transfer,42,0,pin hole,0.8763924875467003
+template_transfer,42,0,open,0.9816341799029528
+template_transfer,42,0,short,0.9779091095516576
+template_transfer,42,0,mousebite,0.9890964546642034
+template_transfer,42,0,spur,0.9852567744383828
+template_transfer,42,0,spurious copper,0.9925302689828028
+template_transfer,42,0,pin hole,0.9882681657919734
+template_transfer,42,2,open,0.9767764931281838
+template_transfer,42,2,short,0.9553141674252046
+template_transfer,42,2,mousebite,0.9784253382414956
+template_transfer,42,2,spur,0.9694072225739396
+template_transfer,42,2,spurious copper,0.9914608756631582
+template_transfer,42,2,pin hole,0.9874918920535832
+template_transfer,42,4,open,0.9261224826331832
+template_transfer,42,4,short,0.8640288530582869
+template_transfer,42,4,mousebite,0.9220157254794128
+template_transfer,42,4,spur,0.8956599099278223
+template_transfer,42,4,spurious copper,0.9907424571778716
+template_transfer,42,4,pin hole,0.9807286831043524
+template_transfer,42,8,open,0.5629124296398537
+template_transfer,42,8,short,0.509297690000184
+template_transfer,42,8,mousebite,0.6295024795519006
+template_transfer,42,8,spur,0.5819621964376502
+template_transfer,42,8,spurious copper,0.9850339347300984
+template_transfer,42,8,pin hole,0.9344319231139704
+template_transfer,42,16,open,0.23124469514258855
+template_transfer,42,16,short,0.23611528305589158
+template_transfer,42,16,mousebite,0.4187662349237775
+template_transfer,42,16,spur,0.4732388407432618
+template_transfer,42,16,spurious copper,0.9507272781662727
+template_transfer,42,16,pin hole,0.7485198684970754

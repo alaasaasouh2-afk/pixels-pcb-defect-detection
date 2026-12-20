@@ -1,0 +1,9 @@
+# Install a compatible PyTorch and torchvision build for your CPU/GPU first.
+ultralytics==8.3.161
+numpy>=1.26,<3
+pandas>=2.2,<4
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+Pillow>=10,<14
+PyYAML>=6,<7
+streamlit==1.68.0
