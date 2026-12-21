@@ -1,4 +1,4 @@
-"""Local Streamlit frontend for trained detectors. No predictions are fabricated."""
+"""Streamlit interface for PCB defect detection using trained YOLOv8n models."""
 from pathlib import Path
 import sys, io, hashlib, os
 import numpy as np
@@ -119,11 +119,11 @@ with inspect_tab:
 
 with metrics_tab:
     available={"Seed 42 · 640 × 640": ROOT/"outputs"} if (ROOT/"outputs"/"metrics.csv").is_file() else {}
-    if not available: st.info("Run the evaluation workflow to populate real metrics and figures.")
+    if not available: st.info("Run the evaluation workflow to generate metrics and figures.")
     else:
         key=st.selectbox("Completed experiment",list(available))
         folder=available[key]
-        st.caption("Actual fixed holdout metrics from the completed 500-pair test set. Only seed 42 has been evaluated.")
+        st.caption("Evaluation results on the official 500-pair DeepPCB test set (seed 42).")
         df=pd.read_csv(folder/"metrics.csv")
         aligned=df[df["shift"]==0].set_index("model")
         columns=st.columns(3)
