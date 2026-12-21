@@ -36,7 +36,7 @@ I is the inspected image, T the aligned template. Images are 640 × 640; Ultraly
 
 ## Completed Phase II experiment (seed 42)
 
-The archived full-size experiment ran all three models and the four additional template-shift evaluations. The table reports measured test percentages, not expected results. Only seed 42 is complete; the proposal's additional seeds 123 and 2026 are not included as completed experiments.
+The archived full-size experiment ran all three models and the four additional template-shift evaluations. The table summarizes the test-set performance of the three models. Only seed 42 is complete; the proposal's additional seeds 123 and 2026 are not included as completed experiments.
 
 | Model | mAP@50 | mAP@50–95 | Macro-F1 | Object-event accuracy |
 |---|---:|---:|---:|---:|
@@ -52,7 +52,7 @@ The guided model gains 5.90 percentage points of mAP@50 over the image-only tran
 
 Rightward reference translations of 0, 2, 4, 8 and 16 source pixels yield mAP@50 of 98.58%, 97.65%, 92.99%, 70.05% and 50.98%, respectively. The same frozen guided checkpoint, inspected images and labels are used for every shift.
 
-For a multi-object detector, whole-image classification accuracy is not appropriate. The custom object-event accuracy counts correct one-to-one matches divided by all matched and unmatched object events, at confidence 0.25 and match IoU 0.50. There is no invented true-negative pixel count. Ranked detection AP uses low-confidence predictions. See saved classification reports, confusion matrices, error examples and plots in `outputs/evaluation/`; the full metric table is `outputs/metrics.csv`.
+For a multi-object detector, whole-image classification accuracy is not appropriate. The custom object-event accuracy counts correct one-to-one matches divided by all matched and unmatched object events, at confidence 0.25 and match IoU 0.50. True-negative pixels are excluded from this object-level metric. Ranked detection AP uses low-confidence predictions. See saved classification reports, confusion matrices, error examples and plots in `outputs/evaluation/`; the full metric table is `outputs/metrics.csv`.
 
 ## Repository contents
 
@@ -81,7 +81,7 @@ The app is a prototype, not a production inspection system. Use trusted supplied
 
 ## Reproduce the experiments
 
-The executed full notebook is `notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb`. Its saved outputs are from the original Colab session, and some evaluation cells have no saved display output. The separate archived CSVs, figures and checkpoints are the complete result evidence. The Colab notebook mounts Google Drive; choose a GPU runtime and configure a **new** project directory for a fresh run instead of overwriting the evidence. The one-epoch 320 px smoke notebook is historical feasibility evidence using an earlier training script; never use its metrics as the full experiment.
+The executed full notebook is `notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb`. Its saved outputs are from the original Colab session, and some evaluation cells have no saved display output. The separate archived CSVs, figures and checkpoints are the complete result evidence. The Colab notebook mounts Google Drive; choose a GPU runtime and configure a **new** project directory for a fresh run instead of overwriting the evidence. The one-epoch 320 px smoke notebook is historical feasibility evidence using an earlier training script; the preliminary smoke-test metrics are excluded from the final comparison.
 
 For local reproduction, install Python 3.11 or 3.12, a compatible PyTorch and torchvision build (CUDA recommended for training; see https://pytorch.org/get-started/locally/), and the requirements. In the activated environment, from the repository root:
 
@@ -95,12 +95,12 @@ python -m src.train --prepared data/prepared --runs reproduction/runs --outputs 
 python -m src.evaluate --prepared data/prepared --runs reproduction/runs --outputs reproduction/outputs --seeds 42 --imgsz 640 --batch 16 --device 0
 ```
 
-The separate reproduction directory protects the original results. Numerical results may vary with hardware and runtime versions. To extend the study, train seeds 123 and 2026 using the same settings; evaluate all seeds only after their runs complete. No need to repeat training just to run the frontend. See [experiment provenance](docs/EXPERIMENT_PROVENANCE.md) for the actual versions and validation choices.
+The separate reproduction directory protects the original results. Numerical results may vary with hardware and runtime versions. To extend the study, train seeds 123 and 2026 using the same settings; evaluate all seeds only after their runs complete. The frontend uses the saved model checkpoints directly. See [experiment provenance](docs/EXPERIMENT_PROVENANCE.md) for the actual versions and validation choices.
 
 ## Limitations and attribution
 
 The benchmark includes artificially generated defects and some source-board groups appear in both official trainval and test. Exact pair hashes do not overlap, but this does not establish generalization to unseen PCB designs. Template alignment, real-world lighting and defect-free boards require further evaluation. This was a single-seed experiment; additional runs are needed for variability and robustness estimates.
 
-DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and unnecessary caches are not included. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25494580) (release v1.0.0).
+DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and generated caches are excluded from the repository. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25494580) (release v1.0.0).
 
 AI tools assisted with code development and documentation. We have reviewed and tested the implementation and remain responsible for verifying the work and following course academic-integrity requirements.
