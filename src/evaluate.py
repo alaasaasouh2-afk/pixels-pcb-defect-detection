@@ -103,7 +103,7 @@ def evaluate_one(weights,data_yaml,model_name,seed,shift,output,img_size=640,bat
         conf=pred.boxes.conf.cpu().numpy()
         cm=match_objects(gt,gt_classes,boxes,classes); matrix+=cm
         mistakes=int(cm.sum()-np.trace(cm[:BG,:BG]))
-        # Save first five deterministic error cases; not manually cherry-picked.
+        # Save the first five error cases in deterministic order.
         if mistakes and len(errors)<5:
             name=f"error_{len(errors)+1}_{image.stem}.png"
             draw_errors(image,gt,gt_classes,boxes,classes,conf,dest/name)
