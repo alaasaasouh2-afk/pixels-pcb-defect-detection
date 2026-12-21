@@ -103,4 +103,4 @@ The benchmark includes artificially generated defects and some source-board grou
 
 DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and unnecessary caches are not included. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25494580) (release v1.0.0).
 
-AI tools assisted with code development and documentation. The authors reviewed and tested the implementation and remain responsible for verifying the work and following course academic-integrity requirements.
+AI tools assisted with code development and documentation. We have reviewed and tested the implementation and remain responsible for verifying the work and following course academic-integrity requirements.
