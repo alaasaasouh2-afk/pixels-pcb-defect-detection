@@ -32,7 +32,7 @@ def train_one(prepared,runs,outputs,name,seed,epochs=100,img_size=640,batch=16,d
     if resuming:
         if not manifest.exists() or json.loads(manifest.read_text()) != expected:
             raise RuntimeError(f"Resume settings missing or different: {dest}")
-        # Only load checkpoints created by this notebook in your own Drive.
+        # Load checkpoints from trusted training runs only.
         state=torch.load(resume_path,map_location="cpu",weights_only=False)
         if state.get("optimizer") is None or state.get("epoch",-1)<0:
             raise RuntimeError("last.pt is finalized or not resumable; inspect saved run before restarting.")
@@ -58,7 +58,7 @@ def train_one(prepared,runs,outputs,name,seed,epochs=100,img_size=640,batch=16,d
         (Path(trainer.save_dir)/"requested.json").write_text(json.dumps(expected,indent=2))
     def force_matrix(validator):
         # Default Ultralytics saves plots only near final epochs. Enable confusion
-        # matrix computation every epoch to obtain a genuine validation accuracy curve.
+        # matrix computation every epoch to record validation accuracy at each epoch.
         if validator.training: validator.args.plots=True
     def record_matrix(validator):
         if not validator.training: return
@@ -66,7 +66,7 @@ def train_one(prepared,runs,outputs,name,seed,epochs=100,img_size=640,batch=16,d
         rows.append(object_accuracy(cm.T))
     def select_checkpoint(trainer):
         # on_model_save occurs AFTER last.pt is written. Use validation mAP50
-        # (the research endpoint), not default weighted fitness, to select weights.
+        # (the primary evaluation metric), not default weighted fitness, to select weights.
         score=float(trainer.metrics["metrics/mAP50(B)"])
         if score>best["score"]:
             best.update(score=score,epoch=int(trainer.epoch)+1)
