@@ -14,7 +14,7 @@ Training the three models requires considerable computational time. The quick ev
 - [Open quick evaluation in Colab](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Pixels_Quick_Evaluation.ipynb) ([executed notebook](notebooks/Pixels_Quick_Evaluation.ipynb))
 - [Full training notebook](notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb) ([original Colab session](https://colab.research.google.com/drive/1vn2A6oHuqlHYv4rCKO90AimYkhc6CDb6?usp=sharing))
 - [Live Streamlit PCB inspector](https://pixels-pcb-defect-detection-lk4rg9b7yd2n47svp4xjr4.streamlit.app/)
-- [GitHub release v1.0.0](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.25494580)
+- [GitHub release v1.0.1](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.1) · [Zenodo archive](https://doi.org/10.5281/zenodo.25499976)
 
 ## Research questions
 
@@ -101,6 +101,6 @@ The separate reproduction directory protects the original results. Numerical res
 
 The benchmark includes artificially generated defects and some source-board groups appear in both official trainval and test. Exact pair hashes do not overlap, but this does not establish generalization to unseen PCB designs. Template alignment, real-world lighting and defect-free boards require further evaluation. This was a single-seed experiment; additional runs are needed for variability and robustness estimates.
 
-DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and generated caches are excluded from the repository. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25494580) (release v1.0.0).
+DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and generated caches are excluded from the repository. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25499976) (release v1.0.1). The [original experimental snapshot](https://doi.org/10.5281/zenodo.25494580) remains available.
 
 AI tools assisted with code development and documentation. We have reviewed and tested the implementation and remain responsible for verifying the work and following course academic-integrity requirements.
