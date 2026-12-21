@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Pixels PCB Inspector - Phase II
+title Pixels PCB Inspector
 echo Pixels PCB Inspector - seed 42
 echo.
 if exist ".venv\Scripts\python.exe" goto ENV_READY
@@ -43,7 +43,7 @@ pause
 exit /b 1
 :ERROR
 echo.
-echo Installation or launch did not complete. Take a screenshot of the output above.
+echo Installation or launch did not complete. Review the error output above for troubleshooting.
 pause
 exit /b 1
 :END
