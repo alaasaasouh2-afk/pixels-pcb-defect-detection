@@ -1,6 +1,6 @@
 {
   "title": "Pixels: Template-Guided Detection of Printed Circuit Board Defects",
-  "description": "Pattern Recognition Phase II software: DeepPCB data preparation, CNN object detection, transfer learning comparison, template misalignment analysis and inspection frontend.",
+  "description": "A comparative study of image-only and template-guided PCB defect detection using YOLOv8n and DeepPCB. The implementation includes data preparation, transfer learning, controlled template misalignment experiments, model evaluation and an interactive inspection interface.",
   "creators": [{"name": "Saasouh, Alaa"}, {"name": "Saifi, Arslan"}],
   "license": "agpl-3.0",
   "upload_type": "software",
