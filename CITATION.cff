@@ -8,6 +8,7 @@ authors:
   - family-names: Saifi
     given-names: Arslan
 version: 1.0.1
+doi: 10.5281/zenodo.25499976
 repository-code: https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection
 license: AGPL-3.0-only
 abstract: "A reproducible comparison of image-only and template-guided YOLOv8n on DeepPCB, with a scratch baseline and controlled template misalignment."
