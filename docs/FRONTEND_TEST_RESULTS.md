@@ -11,7 +11,7 @@ The Streamlit AppTest smoke test switched checkpoint selection, ran each model a
 | Template-guided transfer | 0 | 9 |
 | Template-guided transfer | 16 | 20 |
 
-Counts are predictions, not verified ground-truth defect counts. The test does not establish industrial accuracy. The Windows installation and visual browser interaction on the user's computer still need confirmation. No public hosting or GitHub publication was performed.
+Counts are predictions, not verified ground-truth defect counts. The test does not establish industrial accuracy. The automated frontend tests were conducted in a Linux CPU environment. Local Windows installation and browser-based usability require separate verification. The application is available through Streamlit, and the implementation is published on GitHub.
 
 Run the test after installing the frontend dependencies with:
 ```bat
