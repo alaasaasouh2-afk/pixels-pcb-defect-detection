@@ -3,9 +3,18 @@
 **UE Pattern Recognition · Phase II · Group 15**  
 Alaa Saasouh and Arslan Saifi
 
-Pixels investigates whether an aligned, defect-free template improves CNN-based localization and classification of six printed circuit board (PCB) defect categories. The research prototype includes reproducible Python source, the executed training notebook, measured held-out results, selected model checkpoints and an interactive Streamlit application.
+We investigate how using an aligned, defect-free reference image affects printed circuit board (PCB) defect detection. The project compares three YOLOv8n model configurations using DeepPCB and includes a web application for testing the trained models.
 
 ![Paired example](outputs/figures/paired_example.png)
+
+## Quick demonstration
+
+Training the three models requires considerable computational time. The quick evaluation notebook loads the saved model checkpoints from release v1.0.0 and allows the user to test the detectors without repeating the training process. It runs inference on an included DeepPCB image pair and displays the recorded training curves and test results. The default demonstration runs on CPU without mounting Google Drive. Set `FULL_TEST = True` to run a fresh evaluation on the official 500-pair test set. The full training notebook is also available for reproducing the experiments.
+
+- [Open quick evaluation in Colab](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Pixels_Quick_Evaluation.ipynb) ([executed notebook](notebooks/Pixels_Quick_Evaluation.ipynb))
+- [Full training notebook](notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb) ([original Colab session](https://colab.research.google.com/drive/1vn2A6oHuqlHYv4rCKO90AimYkhc6CDb6?usp=sharing))
+- [Live Streamlit PCB inspector](https://pixels-pcb-defect-detection-lk4rg9b7yd2n47svp4xjr4.streamlit.app/)
+- [GitHub release v1.0.0](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.25494580)
 
 ## Research questions
 
@@ -48,7 +57,7 @@ For a multi-object detector, whole-image classification accuracy is not appropri
 ## Repository contents
 
 - `src/` — data preparation, input composition, training, evaluation and plotting.
-- `notebooks/` — uploaded executed full-training Colab notebook and earlier smoke-test notebook.
+- `notebooks/` — executed quick evaluation, full-training Colab notebook and earlier smoke test.
 - `runs/` — selected checkpoints and original run metadata for the three seed-42 models.
 - `outputs/` — measured metrics, dataset audit, training/validation figures and evaluation artifacts.
 - `frontend/` — Streamlit inspection interface and attributed demo pair.
@@ -92,4 +101,6 @@ The separate reproduction directory protects the original results. Numerical res
 
 The benchmark includes artificially generated defects and some source-board groups appear in both official trainval and test. Exact pair hashes do not overlap, but this does not establish generalization to unseen PCB designs. Template alignment, real-world lighting and defect-free boards require further evaluation. This was a single-seed experiment; additional runs are needed for variability and robustness estimates.
 
-DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license; both team members should review and agree to the publication terms before public release. Raw dataset files and unnecessary caches are not included. Add actual GitHub release and Zenodo DOI information only upon publication. AI-assisted drafting and coding were used; the authors are responsible for reviewing, understanding and verifying the work and following course academic-integrity requirements.
+DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and unnecessary caches are not included. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25494580) (release v1.0.0).
+
+AI tools assisted with code development and documentation. The authors reviewed and tested the implementation and remain responsible for verifying the work and following course academic-integrity requirements.
