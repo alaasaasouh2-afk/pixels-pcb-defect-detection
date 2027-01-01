@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 title Pixels PCB Inspector
-echo Pixels PCB Inspector - seed 42
+echo Pixels PCB Inspector - Phase III
 echo.
 if exist ".venv\Scripts\python.exe" goto ENV_READY
 where py >nul 2>nul

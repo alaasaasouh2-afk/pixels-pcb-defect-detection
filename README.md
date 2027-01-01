@@ -61,7 +61,11 @@ python outputs/phase3/build.py
 
 ## Demonstration and Phase II archive
 
-The [quick evaluation notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Pixels_Quick_Evaluation.ipynb) and the Streamlit benchmark panel show seed-42 results. The [original training notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb), [Phase II metrics](outputs/metrics.csv), [release v1.0.1](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.1) and [Phase II Zenodo record](https://doi.org/10.5281/zenodo.25499976) preserve the original experiment.
+The [quick evaluation notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Pixels_Quick_Evaluation.ipynb) reproduces the archived seed-42 experiment. The Phase III Streamlit dashboard compares all three seeds and shows how template shifts affect detection. The inspection tab lets you choose a model and seed. The [original training notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb), [Phase II metrics](outputs/metrics.csv), [release v1.0.1](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.1) and [Phase II Zenodo record](https://doi.org/10.5281/zenodo.25499976) preserve the original experiment.
+
+## Streamlit Community Cloud
+
+Use Python 3.12 and the entry point `frontend/app.py`. The adjacent [cloud requirements](frontend/requirements.txt) pin the CPU builds of PyTorch and torchvision separately from the GPU training environment. The root `packages.txt` supplies Linux system libraries.
 
 ## Run the inspection frontend (Windows)
 
