@@ -2,7 +2,9 @@
 
 ## Phase III replication
 
-The [executed notebook](../notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) pins the [Phase II code](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/tree/47b61bc1104372a97fc6bf138bbec64f61c01e59) and DeepPCB revision `08e98c4db5922613fb97176eb3d6497d48260cb1`. The split seed remains 42. Only the training seed varies. The notebook checks the split manifest and the pretrained file digest before training.
+The [consolidated notebook](../notebooks/Pixels_Phase3_Final.ipynb) rebuilds the reported results from measurements. Its optional training mode repeats all nine runs.
+
+The [original experiment notebook](../notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) pins the [Phase II code](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/tree/47b61bc1104372a97fc6bf138bbec64f61c01e59) and DeepPCB revision `08e98c4db5922613fb97176eb3d6497d48260cb1`. The split seed remains 42. Only the training seed varies. The notebook checks the split manifest and the pretrained file digest before training.
 
 The final execution reused six completed runs and reevaluated their validation-selected checkpoints. Earlier Colab sessions resumed image scratch for seeds 123 and 2026 and template transfer for seed 123. These runs have continuous recorded epochs. Resumption can change the stochastic training trajectory. The [training histories](../outputs/phase3/training/) preserve the recorded runs.
 
@@ -12,11 +14,11 @@ Each seed contributes three aligned conditions and four additional rightward shi
 
 AP uses ranked detections. The object-level report uses confidence 0.25, NMS IoU 0.70 and one-to-one matching at IoU 0.50. Event accuracy divides correctly classified matches by all matches plus missed objects and unmatched predictions. Macro F1 averages the six class F1 scores. The [publication script](../outputs/phase3/build.py) computes sample SD across seeds and sums aligned confusion matrices for display. The pinned notebook's legacy model-comparison plot uses population SD. Use the [publication figures](../outputs/phase3/Figures.pdf) for the report.
 
-Cell 9 replaces the compact results ZIP. Preserve any earlier copy before running it. Back up weights separately. For interrupted training, keep the original run directory and its resumable last.pt plus metadata. The published best_map50.pt is for evaluation. Use a fresh directory to repeat training independently.
+In the original multi-seed notebook, cell 9 replaces the compact results ZIP. Preserve any earlier copy before running it. Back up weights separately. For interrupted training, keep the original run directory and its resumable last.pt plus metadata. The published best_map50.pt is for evaluation. Use a fresh directory to repeat training independently.
 
 ## Phase II archive (seed 42)
 
-This repository packages the completed seed-42 study. It preserves the final archived implementation and measured outputs from `phase2_full_outputs.zip` and our executed training notebooks. The reported results were obtained from our original training and evaluation runs.
+The Phase II archive preserves the seed-42 implementation and measurements.
 
 - Dataset: official DeepPCB revision 08e98c4db5922613fb97176eb3d6497d48260cb1.
 - 1,500 pairs and 10,013 annotations; train/validation/test 789/211/500 pairs.
@@ -43,5 +45,4 @@ python -m src.train --prepared data/prepared --runs reproduction/runs --outputs 
 python -m src.evaluate --prepared data/prepared --runs reproduction/runs --outputs reproduction/outputs --seeds 42 --imgsz 640 --batch 16 --device 0
 ```
 
-The separate reproduction directory protects the original results. Numerical results may vary with hardware and runtime versions. The frontend uses the saved model checkpoints directly. See [experiment provenance](docs/EXPERIMENT_PROVENANCE.md) for the actual versions and validation choices.
-
+The separate reproduction directory protects the original results. Numerical results may vary with hardware and runtime versions. The frontend uses the saved model checkpoints directly.

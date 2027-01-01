@@ -3,13 +3,13 @@
 **UE Pattern Recognition · Phase III · Group 15**  
 Alaa Saasouh and Arslan Saifi
 
-How much does an aligned reference image help a detector find PCB defects? On the official DeepPCB test set, adding the reference raised mean mAP@50 from **93.23% to 98.58%** across three training seeds. Shifting the reference four pixels right reduced the guided mean to 91.27%.
+On the official DeepPCB test set, adding the reference raised mean mAP@50 from **93.23% to 98.58%** across three training seeds. Shifting the reference four pixels right reduced the guided mean to 91.27%.
 
-[Phase III notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) · [Executed copy](notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) · [Figures and tables](outputs/phase3/README.md) · [Streamlit demo](https://pixels-pcb-defect-detection-lk4rg9b7yd2n47svp4xjr4.streamlit.app/)
+[Phase III notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Pixels_Phase3_Final.ipynb) · [View on GitHub](notebooks/Pixels_Phase3_Final.ipynb) · [Figures and tables](outputs/phase3/README.md) · [Streamlit demo](https://pixels-pcb-defect-detection-lk4rg9b7yd2n47svp4xjr4.streamlit.app/)
 
 ## Experimental design
 
-[DeepPCB](https://github.com/tangsanli5201/DeepPCB) contains 1,500 inspection/template pairs (3,000 image files) with six box-annotated categories: open, short, mousebite, spur, spurious copper and pin hole. We preserve the official 500-pair test set and split the official trainval set by source group into 789 training and 211 validation pairs using seed 42. See [dataset information](docs/DATASET.md) and [dataset audit](outputs/dataset_audit.json).
+[DeepPCB](https://github.com/tangsanli5201/DeepPCB) contains 1,500 inspection/template pairs (3,000 image files) with six box-annotated categories: open, short, mousebite, spur, spurious copper and pin hole. We preserve the official 500-pair test set and split the official trainval set by source group into 789 training and 211 validation pairs using seed 42. See [dataset information](docs/DATASET.md) and [dataset audit](outputs/phase3/dataset_audit.json).
 
 | Model | Three-channel input | Starting weights |
 |---|---|---|
@@ -17,7 +17,11 @@ How much does an aligned reference image help a detector find PCB defects? On th
 | image_transfer | [I, I, I] | COCO-pretrained YOLOv8n |
 | template_transfer | [I, T, I] | Same COCO-pretrained YOLOv8n |
 
-I is the inspected image, T the aligned template. Images are 640 × 640; Ultralytics normalizes pixel values, and training-only augmentation preserves paired geometry. The two transfer conditions isolate the input representation; the scratch control isolates the effect of transfer learning. Batch size 16, up to 100 epochs, patience 20. Validation mAP@50 selects the saved checkpoint; Ultralytics' built-in validation fitness controls early stopping. The official test set is used only after training.
+I denotes the inspection image and T its aligned reference. Both are 640 × 640 pixels. Horizontal and vertical flips apply to all three channels and the bounding boxes together. The two pretrained models differ only in their input channels.
+
+We trained with AdamW at an initial learning rate of 0.001 and a batch size of 16 for up to 100 epochs. Early stopping used validation fitness with patience 20. Each test used the checkpoint with the highest validation mAP@50.
+
+AP uses detections down to confidence 0.001. The object-level classification report uses confidence 0.25, NMS IoU 0.70 and one-to-one matching at IoU 0.50. Event accuracy divides correctly classified matches by all matched and unmatched events.
 
 ![Three matched YOLOv8n configurations and their input channels](outputs/phase3/figures/01_method.png)
 
@@ -43,13 +47,13 @@ Mean AP@50 improved in all six categories. [Short circuits and pin holes](output
 
 ### How sensitive is the detector to alignment?
 
-For each guided checkpoint we held the inspection image and labels fixed. Rightward shifts of 0, 2, 4, 8 and 16 pixels yielded mean mAP@50 of 98.58%, 97.13%, 91.27%, 68.11% and 49.53%. Four pixels was the first tested shift below the image-only transfer mean.
+For each guided checkpoint we held the inspection image and labels fixed. Rightward shifts of 0, 2, 4, 8 and 16 pixels yielded mean mAP@50 of 98.58%, 97.13%, 91.27%, 68.11% and 49.53%. At four pixels the guided detector first fell below the image-only transfer mean. The two- and four-pixel tests bracket that change without establishing an exact threshold.
 
 ![Mean guided detection performance as the reference moves right](outputs/phase3/figures/06_shift.png)
 
 ## Reproduce the study
 
-1. **Inspect the evidence.** Review [all 21 conditions](outputs/phase3/metrics.csv), [classification summaries](outputs/phase3/tables/11_classification_summary_percent.csv) and [checkpoint selection](outputs/phase3/tables/13_epochs.csv). The nine [run folders](runs/) each contain a validation-selected `weights/best_map50.pt`.
+1. **Recorded results.** The default notebook mode (`review`) recalculates the study summaries on CPU from bundled data. It does not run inference. See [all 21 conditions](outputs/phase3/metrics.csv), [classification summaries](outputs/phase3/tables/11_classification_summary_percent.csv) and [checkpoint selection](outputs/phase3/tables/13_epochs.csv). The nine [run folders](runs/) each contain a validation-selected `weights/best_map50.pt`.
 2. **Rebuild the paper figures.** In a separate Python environment, run the following from the repository root. The script regenerates the derived tables and figures in place.
 
 ```bash
@@ -57,11 +61,13 @@ python -m pip install -r outputs/phase3/requirements.txt
 python outputs/phase3/build.py
 ```
 
-3. **Repeat the GPU experiments.** Open the [Phase III notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) and choose an empty Google Drive directory for a fresh run. To evaluate existing weights, first copy the six complete seed-123 and seed-2026 run directories into the chosen directory under `runs/`. Confirm Cell 5 reports all six as completed. Cell 6 imports the archived seed-42 results. See [experiment provenance](docs/EXPERIMENT_PROVENANCE.md) for the pinned revisions and restart behavior.
+3. **Independent reproduction.** In the first code cell, set `MODE` to `evaluate` to test the nine saved checkpoints or `train` to repeat all nine training runs and tests. Both paths download DeepPCB. Training requires a GPU. The rerun comparison appears in section 12.
+
+The [original multi-seed notebook](notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) records the six additional runs. [Experiment provenance](docs/EXPERIMENT_PROVENANCE.md) documents the dataset revision, restarts and checkpoint selection.
 
 ## Demonstration and Phase II archive
 
-The [quick evaluation notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Pixels_Quick_Evaluation.ipynb) reproduces the archived seed-42 experiment. The Phase III Streamlit dashboard compares all three seeds and shows how template shifts affect detection. The inspection tab lets you choose a model and seed. The [original training notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/phase3/notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb), [Phase II metrics](outputs/metrics.csv), [release v1.0.1](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.1) and [Phase II Zenodo record](https://doi.org/10.5281/zenodo.25499976) preserve the original experiment.
+The [quick evaluation notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Pixels_Quick_Evaluation.ipynb) reproduces the archived seed-42 experiment. The Phase III Streamlit dashboard compares all three seeds and shows how template shifts affect detection. The inspection tab lets you choose a model and seed. The [original training notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb), [Phase II metrics](outputs/metrics.csv), [release v1.0.1](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.1) and [Phase II Zenodo record](https://doi.org/10.5281/zenodo.25499976) preserve the original experiment.
 
 ## Streamlit Community Cloud
 
@@ -88,4 +94,6 @@ The three seeds measure training variability on one fixed split. Some source gro
 
 DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and generated caches are excluded from the repository. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25499976) (release v1.0.1). The [original experimental snapshot](https://doi.org/10.5281/zenodo.25494580) remains available.
 
-AI tools assisted with code development and documentation. We have reviewed and tested the implementation and remain responsible for verifying the work and following course academic-integrity requirements.
+## Acknowledgment
+
+AI assistance was used for code and documentation.

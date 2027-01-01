@@ -3,7 +3,7 @@
 Original repository: https://github.com/tangsanli5201/DeepPCB  
 Paper: Tang, He, Huang & Yang (2019), *Online PCB Defect Detector On A New PCB Defect Dataset*, https://doi.org/10.48550/arXiv.1902.06197
 
-Our experiments use the original paired DeepPCB dataset to retain the reference images required for template-guided detection. Download and extract the GitHub source ZIP or clone the repository. The original repository carries an MIT license; the full raw dataset is not redistributed in this project. One attributed official-test example pair is included for the interface demonstration. The example figures are derived from the original dataset; the original license notice is included below in `THIRD_PARTY_NOTICES.md`.
+Our experiments use the original paired DeepPCB dataset to retain the reference images required for template-guided detection. Download and extract the GitHub source ZIP or clone the repository. The original repository carries an MIT license; the full raw dataset is not redistributed in this project. One attributed official-test example pair is included for the interface demonstration. The example figures are derived from the original dataset; the original license notice is included in [third-party notices](THIRD_PARTY_NOTICES.md).
 
 - 1,500 inspection/template pairs; 3,000 images; 640 × 640 aligned, binarized source patches.
 - Six box-annotated defects; multiple defects may occur in one inspection.

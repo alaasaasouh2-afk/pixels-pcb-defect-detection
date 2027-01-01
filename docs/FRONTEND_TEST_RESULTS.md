@@ -24,4 +24,4 @@ Run from the repository root after installing the frontend dependencies.
 python tests/test_frontend.py
 ```
 
-Hosted deployment, browser file uploads and downloaded CSV contents require separate checks.
+The hosted app also returned nine candidates on the bundled guided example at seed 42. The automated test covers the example workflow. It does not check external uploads or downloaded CSV contents.
