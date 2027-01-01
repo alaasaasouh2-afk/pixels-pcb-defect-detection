@@ -1,0 +1,14 @@
+,value
+architecture,YOLOv8n
+optimizer,AdamW
+lr0,0.001
+batch,16
+size,640
+max_epochs,100
+patience,20
+split_seed,42
+training_seeds,42 123 2026
+checkpoint,maximum validation mAP50
+confidence,0.25
+match_IoU,0.5
+NMS_IoU,0.7

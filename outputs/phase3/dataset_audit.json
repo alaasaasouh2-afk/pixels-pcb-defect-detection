@@ -1,0 +1,51 @@
+{
+  "pairs": {
+    "train": 789,
+    "val": 211,
+    "test": 500
+  },
+  "group_counts": {
+    "train": 5,
+    "val": 2,
+    "test": 11
+  },
+  "train_test_groups": [
+    "group00041",
+    "group13000",
+    "group20085",
+    "group44000",
+    "group50600"
+  ],
+  "val_test_groups": [
+    "group77000",
+    "group92000"
+  ],
+  "train_test_exact_pairs": 0,
+  "val_test_exact_pairs": 0,
+  "class_counts": {
+    "train": {
+      "open": 1070,
+      "short": 867,
+      "mousebite": 1184,
+      "spur": 956,
+      "spurious copper": 840,
+      "pin hole": 821
+    },
+    "val": {
+      "open": 213,
+      "short": 161,
+      "mousebite": 195,
+      "spur": 186,
+      "spurious copper": 170,
+      "pin hole": 210
+    },
+    "test": {
+      "open": 659,
+      "short": 478,
+      "mousebite": 586,
+      "spur": 483,
+      "spurious copper": 464,
+      "pin hole": 470
+    }
+  }
+}

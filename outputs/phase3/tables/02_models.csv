@@ -1,0 +1,4 @@
+,channels,initialization
+image_scratch,I I I,random
+image_transfer,I I I,COCO
+template_transfer,I T I,COCO
