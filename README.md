@@ -7,9 +7,26 @@ On the official DeepPCB test set, adding the reference raised mean mAP@50 from *
 
 [Phase III notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Pixels_Phase3_Final.ipynb) · [View on GitHub](notebooks/Pixels_Phase3_Final.ipynb) · [Figures and tables](outputs/phase3/README.md) · [Streamlit demo](https://pixels-pcb-defect-detection-lk4rg9b7yd2n47svp4xjr4.streamlit.app/)
 
-## Experimental design
+## Research questions
+
+1. Does an aligned, defect-free template improve detection over an image-only detector?
+2. Which of the six defect classes benefit most?
+3. How does performance change when the reference shifts to the right?
+
+## Dataset
 
 [DeepPCB](https://github.com/tangsanli5201/DeepPCB) contains 1,500 inspection/template pairs (3,000 image files) with six box-annotated categories: open, short, mousebite, spur, spurious copper and pin hole. We preserve the official 500-pair test set and split the official trainval set by source group into 789 training and 211 validation pairs using seed 42. See [dataset information](docs/DATASET.md) and [dataset audit](outputs/phase3/dataset_audit.json).
+
+| Split | Image pairs | Annotated defects |
+|---|---:|---:|
+| Training | 789 | 5,738 |
+| Validation | 211 | 1,135 |
+| Official test | 500 | 3,140 |
+| **Total** | **1,500** | **10,013** |
+
+[Counts by class](outputs/phase3/tables/01_dataset.csv) · [Split manifest](outputs/phase3/split_manifest.csv)
+
+## Method
 
 | Model | Three-channel input | Starting weights |
 |---|---|---|
@@ -19,9 +36,11 @@ On the official DeepPCB test set, adding the reference raised mean mAP@50 from *
 
 I denotes the inspection image and T its aligned reference. Both are 640 × 640 pixels. Horizontal and vertical flips apply to all three channels and the bounding boxes together. The two pretrained models differ only in their input channels.
 
+## Experimental setup
+
 We trained with AdamW at an initial learning rate of 0.001 and a batch size of 16 for up to 100 epochs. Early stopping used validation fitness with patience 20. Each test used the checkpoint with the highest validation mAP@50.
 
-AP uses detections down to confidence 0.001. The object-level classification report uses confidence 0.25, NMS IoU 0.70 and one-to-one matching at IoU 0.50. Event accuracy divides correctly classified matches by all matched and unmatched events.
+AP uses detections down to confidence 0.001. The object-level classification report uses confidence 0.25, non-maximum suppression IoU 0.70 and one-to-one matching at IoU 0.50. Event accuracy divides correctly classified matches by all matched and unmatched events.
 
 ![Three matched YOLOv8n configurations and their input channels](outputs/phase3/figures/01_method.png)
 
@@ -37,62 +56,53 @@ Each entry gives the mean percentage ± one sample standard deviation in percent
 
 ![Test performance with sample standard deviations across three seeds](outputs/phase3/figures/03_models.png)
 
-### Does template guidance improve detection?
+### RQ1 · Effect of the reference
 
-Guidance improved mAP@50 in every seed. The [mean paired gain](outputs/phase3/tables/06_paired_pp.csv) was 5.35 percentage points. Pretraining alone improved image-only mAP@50 by 3.72 points. At the fixed operating threshold, guidance reduced average misses from 129 to 31 per run, while [wrong-class matches](outputs/phase3/tables/12_errors.csv) rose from 60 to 77.
+The aligned template improved mAP@50 for all three seeds. The [mean paired gain](outputs/phase3/tables/06_paired_pp.csv) was **5.35 percentage points**. For image-only detection, pretraining contributed 3.72 points. At confidence 0.25, guidance reduced mean misses from 129 to 31 per run. [Wrong-class matches](outputs/phase3/tables/12_errors.csv) increased from 60 to 77.
 
-### Which defects benefit most?
+### RQ2 · Differences by defect class
 
-Mean AP@50 improved in all six categories. [Short circuits and pin holes](outputs/phase3/tables/09_class_gain_pp.csv) showed the largest gains at 13.47 and 10.19 percentage points respectively.
+Mean AP@50 improved in all six classes. [Short circuits and pin holes](outputs/phase3/tables/09_class_gain_pp.csv) gained the most, at 13.47 and 10.19 percentage points respectively. See the [classification results](outputs/phase3/tables/11_classification_summary_percent.csv) for precision, recall and F1.
 
-### How sensitive is the detector to alignment?
+### RQ3 · Sensitivity to alignment
 
-For each guided checkpoint we held the inspection image and labels fixed. Rightward shifts of 0, 2, 4, 8 and 16 pixels yielded mean mAP@50 of 98.58%, 97.13%, 91.27%, 68.11% and 49.53%. At four pixels the guided detector first fell below the image-only transfer mean. The two- and four-pixel tests bracket that change without establishing an exact threshold.
+We held the inspection image, labels and weights fixed and moved only the template. At 2 px, the guided detector averaged 97.13% mAP@50. At 4 px, it averaged 91.27%, below the image-only transfer baseline of 93.23%. The [five tested offsets](outputs/phase3/tables/07_shift_percent.csv) leave the exact crossover unknown.
 
 ![Mean guided detection performance as the reference moves right](outputs/phase3/figures/06_shift.png)
 
-## Reproduce the study
-
-1. **Recorded results.** The default notebook mode (`review`) recalculates the study summaries on CPU from bundled data. It does not run inference. See [all 21 conditions](outputs/phase3/metrics.csv), [classification summaries](outputs/phase3/tables/11_classification_summary_percent.csv) and [checkpoint selection](outputs/phase3/tables/13_epochs.csv). The nine [run folders](runs/) each contain a validation-selected `weights/best_map50.pt`.
-2. **Rebuild the paper figures.** In a separate Python environment, run the following from the repository root. The script regenerates the derived tables and figures in place.
-
-```bash
-python -m pip install -r outputs/phase3/requirements.txt
-python outputs/phase3/build.py
-```
-
-3. **Independent reproduction.** In the first code cell, set `MODE` to `evaluate` to test the nine saved checkpoints or `train` to repeat all nine training runs and tests. Both paths download DeepPCB. Training requires a GPU. The rerun comparison appears in section 12.
-
-The [original multi-seed notebook](notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) records the six additional runs. [Experiment provenance](docs/EXPERIMENT_PROVENANCE.md) documents the dataset revision, restarts and checkpoint selection.
-
-## Demonstration and Phase II archive
-
-The [quick evaluation notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Pixels_Quick_Evaluation.ipynb) reproduces the archived seed-42 experiment. The Phase III Streamlit dashboard compares all three seeds and shows how template shifts affect detection. The inspection tab lets you choose a model and seed. The [original training notebook](https://colab.research.google.com/github/alaasaasouh2-afk/pixels-pcb-defect-detection/blob/main/notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb), [Phase II metrics](outputs/metrics.csv), [release v1.0.1](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v1.0.1) and [Phase II Zenodo record](https://doi.org/10.5281/zenodo.25499976) preserve the original experiment.
-
-## Streamlit Community Cloud
-
-Set the entry point to `frontend/app.py`. Community Cloud installs Python packages from the root [requirements.txt](requirements.txt) and Linux system libraries from [packages.txt](packages.txt). The cloud environment resolves PyTorch and torchvision for its Python runtime. The Windows CPU installation instructions below apply only to local use.
-
-## Run the inspection frontend (Windows)
-
-Extract the repository, install Python 3.12, and double-click `START_PIXELS_WINDOWS.cmd`. The first run creates a virtual environment and downloads CPU dependencies. The local app opens at http://localhost:8501. Select a trained checkpoint, use the included paired example or upload your own images, and click Detect defects. For guided mode a corresponding aligned reference is required. No training or GPU is needed for inference.
-
-Manual alternative, from Command Prompt in the repository root:
-
-```bat
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
-.venv\Scripts\python.exe -m pip install -r requirements-frontend.txt
-.venv\Scripts\python.exe -m streamlit run frontend/app.py --server.address 127.0.0.1
-```
-
-The app is a prototype, not a production inspection system. Use trusted supplied checkpoints only; PyTorch model files can contain executable serialized objects.
-
-## Limitations and attribution
+## Limitations and future work
 
 The three seeds measure training variability on one fixed split. Some source groups occur in both development and test data. DeepPCB includes artificially introduced defects. Performance on unfamiliar board designs, defect-free boards and production images remains unverified. Future work should test other shift directions, rotations and automatic registration.
 
-DeepPCB is attributed to Tang, He, Huang and Yang (2019), [paper](https://doi.org/10.48550/arXiv.1902.06197), with the original MIT notice in [third-party notices](docs/THIRD_PARTY_NOTICES.md). The trained YOLO-based software package includes the AGPL-3.0 license. Raw dataset files and generated caches are excluded from the repository. The Phase II implementation and experimental results are archived on [Zenodo](https://doi.org/10.5281/zenodo.25499976) (release v1.0.1). The [original experimental snapshot](https://doi.org/10.5281/zenodo.25494580) remains available.
+## Reproduce the study
+
+Open the [final notebook](notebooks/Pixels_Phase3_Final.ipynb) and select **Run all**. The default mode runs on CPU. Change `MODE` in the first code cell only for an independent run.
+
+| Mode | What it does |
+|---|---|
+| `review` | Recomputes 13 tables and 12 paper figures from the recorded data. No training or inference. |
+| `evaluate` | Downloads DeepPCB and verifies all nine saved checkpoints before testing them under 21 conditions. |
+| `train` | Repeats training for three configurations and three seeds on a GPU, then evaluates the results. |
+
+See [setup and tests](docs/SETUP.md) for local installation, figure regeneration and the Streamlit application. [Experiment provenance](docs/EXPERIMENT_PROVENANCE.md) records dataset revisions, training interruptions and checkpoint selection.
+
+## Repository guide
+
+| Directory | Contents |
+|---|---|
+| [notebooks](notebooks/README.md) | Final notebook and the historical experiments |
+| [src](src/) | Image composition, dataset preparation, training, evaluation and plots |
+| [outputs](outputs/README.md) | Phase III tables, figures and measurements alongside the seed-42 archive |
+| [runs](runs/) | Nine validation-selected checkpoints and run metadata |
+| [frontend](frontend/) | Streamlit inspector and a paired DeepPCB sample |
+| [tests](tests/) | Pipeline checks and CPU inference tests |
+| [docs](docs/) | Setup, dataset, provenance and third-party notices |
+
+## Citation and license
+
+Use [CITATION.cff](CITATION.cff) for this software. The [Phase II archive](https://doi.org/10.5281/zenodo.25499976) covers the original seed-42 study. The software is distributed under [AGPL-3.0](LICENSE).
+
+DeepPCB was introduced by [Tang, He, Huang and Yang (2019)](https://doi.org/10.48550/arXiv.1902.06197). See the [third-party notices](docs/THIRD_PARTY_NOTICES.md) for the original MIT notice.
 
 ## Acknowledgment
 

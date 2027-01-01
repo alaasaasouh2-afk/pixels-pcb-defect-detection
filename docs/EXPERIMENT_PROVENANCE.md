@@ -12,13 +12,13 @@ Each seed contributes three aligned conditions and four additional rightward shi
 
 ## Evaluation and reporting
 
-AP uses ranked detections. The object-level report uses confidence 0.25, NMS IoU 0.70 and one-to-one matching at IoU 0.50. Event accuracy divides correctly classified matches by all matches plus missed objects and unmatched predictions. Macro F1 averages the six class F1 scores. The [publication script](../outputs/phase3/build.py) computes sample SD across seeds and sums aligned confusion matrices for display. The pinned notebook's legacy model-comparison plot uses population SD. Use the [publication figures](../outputs/phase3/Figures.pdf) for the report.
+AP uses ranked detections. The object-level report uses confidence 0.25, NMS IoU 0.70 and one-to-one matching at IoU 0.50. Event accuracy divides correctly classified matches by all matches plus missed objects and unmatched predictions. Macro F1 averages the six class F1 scores. The [publication script](../outputs/phase3/build.py) computes sample SD across seeds and sums aligned confusion matrices for display. The current [diagnostic plot](../src/plots.py) and final notebook also use sample SD for multiple seeds and omit the error bar for one seed. The original pinned training code used population SD in its diagnostic model comparison. This affects the displayed spread only. The underlying measurements and published tables are unchanged. Use the [publication figures](../outputs/phase3/Figures.pdf) for the report.
 
 In the original multi-seed notebook, cell 9 replaces the compact results ZIP. Preserve any earlier copy before running it. Back up weights separately. For interrupted training, keep the original run directory and its resumable last.pt plus metadata. The published best_map50.pt is for evaluation. Use a fresh directory to repeat training independently.
 
 ## Phase II archive (seed 42)
 
-The Phase II archive preserves the seed-42 implementation and measurements.
+The [v1.0.1 archive](https://doi.org/10.5281/zenodo.25499976) preserves the seed-42 implementation and measurements. The [earlier snapshot](https://doi.org/10.5281/zenodo.25494580) is retained for version history.
 
 - Dataset: official DeepPCB revision 08e98c4db5922613fb97176eb3d6497d48260cb1.
 - 1,500 pairs and 10,013 annotations; train/validation/test 789/211/500 pairs.
@@ -27,11 +27,10 @@ The Phase II archive preserves the seed-42 implementation and measurements.
 - The preliminary smoke-test notebook retains its original code and outputs. It used one epoch, 320 px and an earlier training-module version; it is not a substitute for final evaluation.
 - Checkpoints are the original validation-selected best_map50.pt files, with their training settings, history and completion metadata under runs/. Early stopping is based on Ultralytics validation fitness; final checkpoint selection is by validation mAP@50.
 - Streamlit exercises the actual trained weights, without fitting a new model. The included sample pair belongs to the original official test set. Predicted candidate counts are not ground-truth counts or evaluation scores.
-- Trained checkpoints and experimental result files are unchanged. Documentation, non-functional source wording, requirements and repository organization were updated to support reproducibility. The implementation and experimental results are available through [GitHub](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection) and [Zenodo](https://doi.org/10.5281/zenodo.25499976). An interactive [Streamlit application](https://pixels-pcb-defect-detection-lk4rg9b7yd2n47svp4xjr4.streamlit.app/) is also available for testing the trained models.
 
 ## Local seed-42 reproduction
 
-The executed full notebook is `notebooks/Phase2_DeepPCB_Colab_Full_Training_Executed.ipynb`. Its saved outputs are from the original Colab session, and some evaluation cells have no saved display output. The separate archived CSVs, figures and checkpoints are the complete result evidence. The Colab notebook mounts Google Drive; choose a GPU runtime and configure a **new** project directory for a fresh run instead of overwriting the evidence. The one-epoch 320 px smoke notebook is historical feasibility evidence using an earlier training script; the preliminary smoke-test metrics are excluded from the final comparison.
+Choose a fresh output directory when repeating training. Historical notebooks may reuse existing Google Drive files.
 
 For local reproduction, install Python 3.11 or 3.12, a compatible PyTorch and torchvision build (CUDA recommended for training; see https://pytorch.org/get-started/locally/), and the requirements. In the activated environment, from the repository root:
 

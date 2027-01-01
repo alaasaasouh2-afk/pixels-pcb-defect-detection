@@ -12,3 +12,7 @@ pilot_outputs/
 *.zip
 .DS_Store
 yolov8n.pt
+
+# Temporary workspaces created by the final notebook
+/pixels_*/
+/notebooks/pixels_*/
