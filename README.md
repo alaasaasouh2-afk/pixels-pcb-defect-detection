@@ -65,7 +65,7 @@ The [quick evaluation notebook](https://colab.research.google.com/github/alaasaa
 
 ## Streamlit Community Cloud
 
-Use Python 3.12 and the entry point `frontend/app.py`. The adjacent [cloud requirements](frontend/requirements.txt) pin the CPU builds of PyTorch and torchvision separately from the GPU training environment. The root `packages.txt` supplies Linux system libraries.
+Set the entry point to `frontend/app.py`. Community Cloud installs Python packages from the root [requirements.txt](requirements.txt) and Linux system libraries from [packages.txt](packages.txt). The cloud environment resolves PyTorch and torchvision for its Python runtime. The Windows CPU installation instructions below apply only to local use.
 
 ## Run the inspection frontend (Windows)
 
