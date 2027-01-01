@@ -1,0 +1,9 @@
+,train,val,test,total
+open,1070,213,659,1942
+short,867,161,478,1506
+mousebite,1184,195,586,1965
+spur,956,186,483,1625
+spurious copper,840,170,464,1474
+pin hole,821,210,470,1501
+All defects,5738,1135,3140,10013
+Pairs,789,211,500,1500

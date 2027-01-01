@@ -1,9 +1,9 @@
 {
   "title": "Pixels: Template-Guided Detection of Printed Circuit Board Defects",
-  "description": "A comparative study of image-only and template-guided PCB defect detection using YOLOv8n and DeepPCB. The implementation includes data preparation, transfer learning, controlled template misalignment experiments, model evaluation and an interactive inspection interface.",
+  "description": "We compare three YOLOv8n configurations across three training seeds on DeepPCB and measure sensitivity to reference misalignment. The software includes nine checkpoints, evaluation tables, figures and an interactive PCB inspection app.",
   "creators": [{"name": "Saasouh, Alaa"}, {"name": "Saifi, Arslan"}],
   "license": "agpl-3.0",
   "upload_type": "software",
-  "version": "v1.0.1",
+  "version": "v2.0.0",
   "keywords": ["DeepPCB", "pattern recognition", "CNN", "YOLOv8", "PCB defect detection"]
 }

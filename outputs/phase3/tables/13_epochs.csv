@@ -1,0 +1,10 @@
+model,seed,epochs,selected,val_map50_percent
+image_scratch,42,64,44,78.20200000
+image_scratch,123,69,49,84.06300000
+image_scratch,2026,80,37,80.19900000
+image_transfer,42,44,41,93.03600000
+image_transfer,123,61,19,91.89800000
+image_transfer,2026,38,25,91.69200000
+template_transfer,42,98,65,99.18000000
+template_transfer,123,66,34,99.08500000
+template_transfer,2026,61,33,99.10700000

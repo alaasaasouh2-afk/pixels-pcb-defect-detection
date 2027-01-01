@@ -1,0 +1,9 @@
+# Streamlit Community Cloud, Python 3.12, CPU inference only
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+torchvision==0.21.0+cpu
+ultralytics==8.3.161
+streamlit==1.68.0
+numpy>=1.26,<3
+pandas>=2.2,<4
+Pillow>=10,<14

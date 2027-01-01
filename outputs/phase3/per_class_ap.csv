@@ -1,0 +1,127 @@
+model,seed,shift,class,ap50
+image_scratch,42,0,open,0.9495067882100804
+image_scratch,42,0,short,0.7356352719209087
+image_scratch,42,0,mousebite,0.927334897788745
+image_scratch,42,0,spur,0.9132876406852752
+image_scratch,42,0,spurious copper,0.924186547594747
+image_scratch,42,0,pin hole,0.8316095587440229
+image_transfer,42,0,open,0.9674040677330688
+image_transfer,42,0,short,0.8143099856928526
+image_transfer,42,0,mousebite,0.9631613039086288
+image_transfer,42,0,spur,0.9594574274836246
+image_transfer,42,0,spurious copper,0.9798538346711682
+image_transfer,42,0,pin hole,0.8763924875467003
+template_transfer,42,0,open,0.9816341799029528
+template_transfer,42,0,short,0.9779091095516576
+template_transfer,42,0,mousebite,0.9890964546642034
+template_transfer,42,0,spur,0.9852567744383828
+template_transfer,42,0,spurious copper,0.9925302689828028
+template_transfer,42,0,pin hole,0.9882681657919734
+template_transfer,42,2,open,0.9767764931281838
+template_transfer,42,2,short,0.9553141674252046
+template_transfer,42,2,mousebite,0.9784253382414956
+template_transfer,42,2,spur,0.9694072225739396
+template_transfer,42,2,spurious copper,0.9914608756631582
+template_transfer,42,2,pin hole,0.9874918920535832
+template_transfer,42,4,open,0.9261224826331832
+template_transfer,42,4,short,0.8640288530582869
+template_transfer,42,4,mousebite,0.9220157254794128
+template_transfer,42,4,spur,0.8956599099278223
+template_transfer,42,4,spurious copper,0.9907424571778716
+template_transfer,42,4,pin hole,0.9807286831043524
+template_transfer,42,8,open,0.5629124296398537
+template_transfer,42,8,short,0.509297690000184
+template_transfer,42,8,mousebite,0.6295024795519006
+template_transfer,42,8,spur,0.5819621964376502
+template_transfer,42,8,spurious copper,0.9850339347300984
+template_transfer,42,8,pin hole,0.9344319231139704
+template_transfer,42,16,open,0.2312446951425885
+template_transfer,42,16,short,0.2361152830558915
+template_transfer,42,16,mousebite,0.4187662349237775
+template_transfer,42,16,spur,0.4732388407432618
+template_transfer,42,16,spurious copper,0.9507272781662728
+template_transfer,42,16,pin hole,0.7485198684970754
+image_scratch,123,0,open,0.9407061419061076
+image_scratch,123,0,short,0.7866981249327706
+image_scratch,123,0,mousebite,0.9308016278922469
+image_scratch,123,0,spur,0.9222174475668532
+image_scratch,123,0,spurious copper,0.960743885611352
+image_scratch,123,0,pin hole,0.8902475575167899
+image_transfer,123,0,open,0.9650281688997936
+image_transfer,123,0,short,0.8712798915093997
+image_transfer,123,0,mousebite,0.9600428526361876
+image_transfer,123,0,spur,0.95183422191929
+image_transfer,123,0,spurious copper,0.979789328209983
+image_transfer,123,0,pin hole,0.9227644768601012
+template_transfer,123,0,open,0.9834162940607468
+template_transfer,123,0,short,0.981252506374376
+template_transfer,123,0,mousebite,0.9772768281936248
+template_transfer,123,0,spur,0.9797652408774956
+template_transfer,123,0,spurious copper,0.9934082169420148
+template_transfer,123,0,pin hole,0.9937132828316744
+template_transfer,123,2,open,0.9684966759709192
+template_transfer,123,2,short,0.9579126616396368
+template_transfer,123,2,mousebite,0.9536341116767296
+template_transfer,123,2,spur,0.9627886798486054
+template_transfer,123,2,spurious copper,0.9930851633827572
+template_transfer,123,2,pin hole,0.9851173444375592
+template_transfer,123,4,open,0.899714362447147
+template_transfer,123,4,short,0.8572835848031399
+template_transfer,123,4,mousebite,0.8474930813381142
+template_transfer,123,4,spur,0.8875238352655502
+template_transfer,123,4,spurious copper,0.9920486035864864
+template_transfer,123,4,pin hole,0.967123515799428
+template_transfer,123,8,open,0.5930377068664378
+template_transfer,123,8,short,0.5244536102878922
+template_transfer,123,8,mousebite,0.563355142780225
+template_transfer,123,8,spur,0.5447543892264741
+template_transfer,123,8,spurious copper,0.9778607950616428
+template_transfer,123,8,pin hole,0.9362190267365286
+template_transfer,123,16,open,0.297020611587781
+template_transfer,123,16,short,0.3195821900616801
+template_transfer,123,16,mousebite,0.3332173134513845
+template_transfer,123,16,spur,0.3788969203734454
+template_transfer,123,16,spurious copper,0.9436293929987902
+template_transfer,123,16,pin hole,0.8138750934965229
+image_scratch,2026,0,open,0.9361415674983272
+image_scratch,2026,0,short,0.7459385409626522
+image_scratch,2026,0,mousebite,0.937543583677364
+image_scratch,2026,0,spur,0.9137711360339446
+image_scratch,2026,0,spurious copper,0.9661100868431348
+image_scratch,2026,0,pin hole,0.9006848915405852
+image_transfer,2026,0,open,0.9624024528749056
+image_transfer,2026,0,short,0.8503058054123379
+image_transfer,2026,0,mousebite,0.9491727967027596
+image_transfer,2026,0,spur,0.9559494301253186
+image_transfer,2026,0,spurious copper,0.9833166254272032
+image_transfer,2026,0,pin hole,0.8695463533268881
+template_transfer,2026,0,open,0.9844403414588472
+template_transfer,2026,0,short,0.9808248974346706
+template_transfer,2026,0,mousebite,0.9847598295109627
+template_transfer,2026,0,spur,0.9842890099748368
+template_transfer,2026,0,spurious copper,0.9941552788726736
+template_transfer,2026,0,pin hole,0.9923396941705775
+template_transfer,2026,2,open,0.9634731171224654
+template_transfer,2026,2,short,0.9485681033643178
+template_transfer,2026,2,mousebite,0.9537672277943308
+template_transfer,2026,2,spur,0.9576951876588612
+template_transfer,2026,2,spurious copper,0.9939867567357608
+template_transfer,2026,2,pin hole,0.9851022946649884
+template_transfer,2026,4,open,0.8661292121114625
+template_transfer,2026,4,short,0.8383541094558972
+template_transfer,2026,4,mousebite,0.8713533515748536
+template_transfer,2026,4,spur,0.8465903479396096
+template_transfer,2026,4,spurious copper,0.9906269528799916
+template_transfer,2026,4,pin hole,0.9848608983606087
+template_transfer,2026,8,open,0.4951247833413195
+template_transfer,2026,8,short,0.5127799031003536
+template_transfer,2026,8,mousebite,0.5612125096828361
+template_transfer,2026,8,spur,0.4278395706757957
+template_transfer,2026,8,spurious copper,0.9745166536768548
+template_transfer,2026,8,pin hole,0.94560745931041
+template_transfer,2026,16,open,0.2025601669726514
+template_transfer,2026,16,short,0.22561174516933322
+template_transfer,2026,16,mousebite,0.34381897534089534
+template_transfer,2026,16,spur,0.2950768827002884
+template_transfer,2026,16,spurious copper,0.9277319564520592
+template_transfer,2026,16,pin hole,0.7750122329997229

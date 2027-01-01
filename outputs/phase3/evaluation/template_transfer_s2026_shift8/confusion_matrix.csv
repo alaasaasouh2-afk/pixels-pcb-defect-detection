@@ -1,0 +1,8 @@
+,open,short,mousebite,spur,spurious copper,pin hole,background
+open,260,40,48,43,0,0,268
+short,4,276,3,30,1,1,163
+mousebite,2,7,329,107,0,9,132
+spur,0,11,30,321,1,1,119
+spurious copper,0,0,0,8,449,0,7
+pin hole,0,0,3,3,0,451,13
+background,122,445,243,713,47,122,0

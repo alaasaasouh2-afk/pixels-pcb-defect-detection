@@ -1,0 +1,10 @@
+model,seed,Missed,Unmatched predictions,Wrong class
+image_scratch,42,205,897,87
+image_scratch,123,219,652,76
+image_scratch,2026,268,640,77
+image_transfer,42,124,459,60
+image_transfer,123,133,438,68
+image_transfer,2026,130,507,52
+template_transfer,42,27,127,67
+template_transfer,123,30,153,104
+template_transfer,2026,36,99,60

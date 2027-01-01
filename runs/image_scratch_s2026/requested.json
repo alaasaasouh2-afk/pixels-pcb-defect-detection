@@ -1,0 +1,7 @@
+{
+  "model": "image_scratch",
+  "seed": 2026,
+  "epochs_max": 100,
+  "img_size": 640,
+  "batch": 16
+}
