@@ -2,6 +2,8 @@
 
 ## Phase III replication
 
+[Zenodo DOI 10.5281/zenodo.25880175](https://doi.org/10.5281/zenodo.25880175) identifies [release v2.0.0](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v2.0.0) at commit `715c72a`. This archive includes the nine selected checkpoints, the consolidated notebook and the three-seed evaluation records.
+
 The [consolidated notebook](../notebooks/Pixels_Phase3_Final.ipynb) rebuilds the reported results from measurements. Its optional training mode repeats all nine runs.
 
 The [original experiment notebook](../notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) pins the [Phase II code](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/tree/47b61bc1104372a97fc6bf138bbec64f61c01e59) and DeepPCB revision `08e98c4db5922613fb97176eb3d6497d48260cb1`. The split seed remains 42. Only the training seed varies. The notebook checks the split manifest and the pretrained file digest before training.

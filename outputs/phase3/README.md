@@ -1,6 +1,8 @@
 # Pixels — Phase III figures and tables
 Group 15, Alaa Saasouh and Arslan Saifi
 
+The figures and tables below are archived with [Pixels v2.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25880175).
+
 [Figures.pdf](Figures.pdf) contains the twelve plots in file order. Each figure is available as a 320 dpi PNG and a vector PDF. The CSV tables retain up to eight decimal places. Figure numbers in the paper follow the order of discussion.
 
 ## Reproduce the figures

@@ -1,5 +1,7 @@
 # Pixels — Template-Guided Detection of Printed Circuit Board Defects
 
+[![Phase III DOI 10.5281/zenodo.25880175](https://zenodo.org/badge/DOI/10.5281/zenodo.25880175.svg)](https://doi.org/10.5281/zenodo.25880175)
+
 **UE Pattern Recognition · Phase III · Group 15**  
 Alaa Saasouh and Arslan Saifi
 
@@ -100,7 +102,7 @@ See [setup and tests](docs/SETUP.md) for local installation, figure regeneration
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) for this software. The [Phase II archive](https://doi.org/10.5281/zenodo.25499976) covers the original seed-42 study. The software is distributed under [AGPL-3.0](LICENSE).
+For the three-seed study, cite [Pixels v2.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25880175). See [CITATION.cff](CITATION.cff) for citation metadata and the [GitHub release](https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/releases/tag/v2.0.0) for the archived source. The [Phase II archive](https://doi.org/10.5281/zenodo.25499976) covers the original seed-42 study. The software is distributed under [AGPL-3.0](LICENSE).
 
 DeepPCB was introduced by [Tang, He, Huang and Yang (2019)](https://doi.org/10.48550/arXiv.1902.06197). See the [third-party notices](docs/THIRD_PARTY_NOTICES.md) for the original MIT notice.
 
