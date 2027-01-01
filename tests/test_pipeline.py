@@ -3,11 +3,18 @@ import unittest
 import tempfile
 from pathlib import Path
 import numpy as np
+import pandas as pd
+from src.plots import seed_sd
 from src.imaging import compose,shift_template,yolo_box
 from src.evaluate import match_objects,classification_report,object_accuracy
 from src.prepare import parse_boxes,parse_split,Pair,choose_validation,audit
 
 class PipelineTests(unittest.TestCase):
+    def test_seed_error_bars(self):
+        self.assertIsNone(seed_sd(pd.Series([0.9])))
+        self.assertAlmostEqual(seed_sd(pd.Series([0.8, 0.9, 1.0])), 0.1)
+        self.assertEqual(seed_sd(pd.Series([0.9, 0.9])), 0.0)
+
     def test_baseline_and_template(self):
         i=np.array([[1,2,3],[4,5,6]],dtype=np.uint8)
         t=np.array([[9,8,7],[6,5,4]],dtype=np.uint8)

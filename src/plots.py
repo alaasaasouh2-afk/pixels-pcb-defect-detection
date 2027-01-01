@@ -81,6 +81,11 @@ def matrix_figure(matrix,output):
             ax.text(c,r,str(matrix[r,c]),ha="center",va="center",color="white" if matrix[r,c]>.55*matrix.max() else "#183145")
     save(fig,output)
 
+def seed_sd(values):
+    """Return sample SD across seeds, omitting the error bar for a single run."""
+    return values.std(ddof=1) if len(values) > 1 else None
+
+
 def aggregate_figures(output):
     output=Path(output); df=pd.read_csv(output/"metrics.csv")
     aligned=df[df["shift"]==0]
@@ -88,8 +93,12 @@ def aggregate_figures(output):
     fig,ax=plt.subplots(figsize=(8,4),layout="constrained")
     for j,name in enumerate(order):
         values=aligned[aligned.model==name]["map50"]
-        if len(values): ax.bar(j,values.mean(),yerr=values.std(ddof=0) if len(values)>1 else None,color=COLORS[j]); ax.scatter([j]*len(values),values,c="#243747",s=14,zorder=4)
-    ax.set_xticks(range(3),["Image scratch","Image transfer","Template transfer"]); ax.set(ylim=(0,1.04),ylabel="mAP@50",title="Matched holdout comparison (all completed seeds)")
+        if not values.empty:
+            ax.bar(j, values.mean(), yerr=seed_sd(values), color=COLORS[j])
+            ax.scatter([j] * len(values), values, c="#243747", s=14, zorder=4)
+    ax.set_xticks(range(3), ["Image scratch", "Image transfer", "Template transfer"])
+    ax.set(ylim=(0, 1.04), ylabel="mAP@50",
+           title="Aligned test results by seed (mean ± sample SD for multiple seeds)")
     save(fig,output/"figures/model_comparison")
     p=pd.read_csv(output/"per_class_ap.csv")
     fig,ax=plt.subplots(figsize=(10,4.5),layout="constrained")

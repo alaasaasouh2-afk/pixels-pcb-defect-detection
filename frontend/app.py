@@ -62,7 +62,11 @@ def preview(gray,boxes,classes,confidence):
 with inspect_tab:
     options=checkpoints()
     if not options:
-        st.info("No trained checkpoint found. Run training or copy your own trusted best_map50.pt file into runs/<model>_s42/weights/. You can preview an input pair before training.")
+        st.info(
+            "No checkpoint found. Place a trusted file in "
+            "`runs/<model>_s<seed>/weights/best_map50.pt` "
+            f"using one of these seeds {', '.join(map(str, SEEDS))}. You can still preview the images."
+        )
     left,right=st.columns([1,2])
     with left:
         mode = None

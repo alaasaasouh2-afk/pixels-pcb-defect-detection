@@ -3,8 +3,11 @@ Group 15, Alaa Saasouh and Arslan Saifi
 
 [Figures.pdf](Figures.pdf) contains the twelve plots in file order. Each figure is available as a 320 dpi PNG and a vector PDF. The CSV tables retain up to eight decimal places. Figure numbers in the paper follow the order of discussion.
 
-## Data and reproduction
-Run python -m pip install -r requirements.txt and python build.py from this folder. No GPU or weights needed. The script reads the bundled data, checks completeness, validation maxima, per-class AP consistency and object-event metrics, then regenerates the charts and CSV tables. The inputs combine the exported seed-123 and seed-2026 results with the seed-42 aligned confusion matrices, training histories and selection metadata from https://github.com/alaasaasouh2-afk/pixels-pcb-defect-detection/tree/47b61bc1104372a97fc6bf138bbec64f61c01e59 . Phase II DOI https://doi.org/10.5281/zenodo.25499976 . DeepPCB by Tang et al. https://github.com/tangsanli5201/DeepPCB . This companion package does not train models or include checkpoints.
+## Reproduce the figures
+
+The [final notebook](../../notebooks/Pixels_Phase3_Final.ipynb) rebuilds all 13 tables and 12 figures in review mode. For full-resolution exports, follow the [setup guide](../../docs/SETUP.md) to run [build.py](build.py) on a separate copy. Running it here replaces the derived figures and tables in place.
+
+The script checks evaluation coverage, validation maxima, per-class AP and object-event metrics. The study combines [seed 42](https://doi.org/10.5281/zenodo.25499976) with seeds 123 and 2026 on the same [DeepPCB](https://github.com/tangsanli5201/DeepPCB) split. See [experiment provenance](../../docs/EXPERIMENT_PROVENANCE.md) for the exact revisions and training history.
 
 ## Figure captions
 1. Three YOLOv8n configurations for six-class defect detection. The image-only comparison isolates initialization. The two COCO-pretrained configurations isolate template input.
@@ -30,4 +33,3 @@ The three-seed mean test mAP@50 was 89.52% for image-only training from scratch,
 - [Model comparison](tables/05_summary_percent.csv) and [classification results](tables/11_classification_summary_percent.csv) report sample standard deviations.
 - [Figures](Figures.pdf) are also available individually in [figures](figures/).
 - [Training histories](training/) include the archived seed-42 runs. [Evaluation](evaluation/) contains confusion matrices and classification reports for the new seeds and aligned seed-42 matrices. The original seed-42 reports remain in [Phase II evaluation](../evaluation/).
-- [Executed Colab notebook](../../notebooks/Phase3_DeepPCB_Multi_Seed_Executed.ipynb) records the evaluation workflow. Run build.py from this directory to regenerate the publication figures and tables, with sample SD across the three seeds.
